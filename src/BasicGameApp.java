@@ -55,6 +55,8 @@ public class BasicGameApp implements Runnable {
 
 	public int RandomNumber;
 	public int numaster;
+	 boolean crashing=false;
+
 
 
 
@@ -274,4 +276,45 @@ public class BasicGameApp implements Runnable {
 		g.dispose();
 		bufferStrategy.show();
 	}
-}
+
+
+	public void asterbounce(){
+		iscrashing=false;
+		if ((aster1.hitbox.intersects(aster2.hitbox ) ||
+				(aster1.hitbox.intersects(aster3.hitbox) ||
+						(aster1.hitbox.intersects(aster4.hitbox)||
+								(aster1.hitbox.intersects(aster4.hitbox)){
+							aster1.iscrashing=true;
+
+
+
+		}
+		if ((aster2.hitbox.intersects(aster1.hitbox ) ||
+				(aster2.hitbox.intersects(aster3.hitbox) ||
+						(aster2.hitbox.intersects(aster4.hitbox)||
+								(aster2.hitbox.intersects(aster4.hitbox)){
+			aster2.iscrashing=true;
+
+
+
+		}
+
+
+
+		if (iscrashing=true){
+			dx=-dx;
+			dy=-dy;
+
+
+												}
+
+
+
+		}
+
+
+	}
+
+
+
+
