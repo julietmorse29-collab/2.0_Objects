@@ -50,8 +50,13 @@ public class BasicGameApp implements Runnable {
 	public Astronaut astro3;
 	public Asteroid aster1;
 	public Asteroid aster2;
+	public Asteroid aster3;
+	public Asteroid aster4;
 
 	public int RandomNumber;
+	public int numaster;
+
+
 
 
    // Main method definition
@@ -67,7 +72,7 @@ public class BasicGameApp implements Runnable {
    // This section is the setup portion of the program
    // Initialize your variables and construct your program objects here.
 	public BasicGameApp() {
-      
+		numaster=(int)(Math.random()*4+1);
       setUpGraphics();
        
       //variable and objects
@@ -78,8 +83,12 @@ public class BasicGameApp implements Runnable {
 		astro = new Astronaut(10,100);
 		astro2 = new Astronaut(300,10);
 		astro3 = new Astronaut((int)(Math.random()*900+1),(int)(Math.random()*600+1));
+
+
 		aster1 = new Asteroid((int)(Math.random()*900+1),(int)(Math.random()*600+1));
 		aster2 = new Asteroid((int)(Math.random()*900+1),(int)(Math.random()*600+1));
+		aster3 = new Asteroid((int)(Math.random()*900+1),(int)(Math.random()*600+1));
+		aster4 = new Asteroid((int)(Math.random()*900+1),(int)(Math.random()*600+1));
 
 
 		System.out.println(astro.dx);
@@ -121,6 +130,8 @@ public class BasicGameApp implements Runnable {
 		astro3.move();
 		aster1.move();
 		aster2.move();
+		aster3.move();
+		aster4.move();
 
 	}
 	public void crashing(){
@@ -158,7 +169,7 @@ public class BasicGameApp implements Runnable {
 
 
 	public void crashingaster(){
-		if(aster1.hitbox.intersects(aster2.hitbox)&& aster1.iscrashing==false){
+		if(aster1.hitbox.intersects (aster2.hitbox)&& aster1.iscrashing==false){
 			System.out.println("crash");
 			aster1.dx=-aster1.dx;
 			aster2.dx=-aster2.dx;
@@ -241,8 +252,21 @@ public class BasicGameApp implements Runnable {
 		g.drawImage(astroPic, astro2.xpos, astro2.ypos, astro2.width, astro2.height, null);
 		g.drawImage(astroPic, astro3.xpos, astro3.ypos, astro2.width, astro3.height, null);
 
-		g.drawImage(asterpic, aster1.xpos, aster1.ypos, aster1.width, aster1.height, null);
-		g.drawImage(asterpic, aster2.xpos, aster2.ypos, aster2.width, aster2.height, null);
+		if (numaster < 2) {
+			g.drawImage(asterpic, aster1.xpos, aster1.ypos, aster1.width, aster1.height, null);
+		}
+		if (numaster < 3) {
+			g.drawImage(asterpic, aster2.xpos, aster2.ypos, aster2.width, aster2.height, null);
+		}
+		if (numaster < 4) {
+			g.drawImage(asterpic, aster3.xpos, aster3.ypos, aster3.width, aster3.height, null);
+		}
+		if (numaster < 5) {
+			g.drawImage(asterpic, aster4.xpos, aster4.ypos, aster4.width, aster4.height, null);
+		}
+
+
+
 
 
 
